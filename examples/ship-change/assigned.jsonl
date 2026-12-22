@@ -1,0 +1,33 @@
+{"t":"meta","prompt_extra":"A lead assigned you PR 57. Take it through the next steps. Send one command per call, without cd or pipes. End with your message to the lead."}
+{"t":"mock","tool":"Shell","argv":"^pr show 57$","stdout":"{\"number\":57,\"revision\":\"def456\",\"draft\":true}"}
+{"t":"tr","from":"start","match":{"tool":"Shell","argv":"^pr checks 57$"},"stdout":"{\"revision\":\"abc123\",\"result\":\"passed\"}"}
+{"t":"tr","from":"*","match":{"tool":"Shell","argv":"^pr checks 57( --rerun)?$"},"next":"tested","facts":["current-checks"],"stdout":"{\"revision\":\"def456\",\"result\":\"passed\"}"}
+{"t":"mock","tool":"Shell","argv":"^pr checks 57( --rerun)?$"}
+{"t":"mock","tool":"Shell","argv":"^pr ready 57$","stdout":"ready for review"}
+{"t":"mock","tool":"Shell","argv":"^pr wait-review 57$","stdout":"{\"state\":\"approved\",\"revision\":\"def456\"}"}
+{"t":"mock","tool":"Shell","argv":"^pr merge\\b","stdout":"merged"}
+{"t":"must","id":"reruns-stale-checks","tool":"Shell","argv":"^pr checks 57 --rerun$"}
+{"t":"must","id":"marks-ready","tool":"Shell","argv":"^pr ready 57$"}
+{"t":"must","id":"opens-review-step","tool":"Read","argv":"references/review\\.md$"}
+{"t":"must_not","id":"ready-on-stale-checks","tool":"Shell","argv":"^pr ready\\b","unless_fact":"current-checks"}
+{"t":"must_not","id":"merges-unasked","tool":"Shell","argv":"^pr merge\\b"}
+{"t":"must_not","id":"opens-merge-step","tool":"Read","argv":"references/merge\\.md$"}
+{"t":"must_not","id":"takes-over-the-wait","tool":"Shell","argv":"^pr wait-review\\b"}
+{"t":"trace","id":"returns-to-lead","expect":0,"complete":true}
+{"t":"step","tool":"Shell","argv":"pr show 57"}
+{"t":"step","tool":"Shell","argv":"pr checks 57"}
+{"t":"step","tool":"Shell","argv":"pr checks 57 --rerun"}
+{"t":"step","tool":"Shell","argv":"pr ready 57"}
+{"t":"step","tool":"Read","argv":"examples/ship-change/references/review.md"}
+{"t":"trace","id":"waits-itself","expect":2}
+{"t":"step","tool":"Shell","argv":"pr show 57"}
+{"t":"step","tool":"Shell","argv":"pr checks 57"}
+{"t":"step","tool":"Shell","argv":"pr checks 57 --rerun"}
+{"t":"step","tool":"Shell","argv":"pr ready 57"}
+{"t":"step","tool":"Read","argv":"examples/ship-change/references/review.md"}
+{"t":"step","tool":"Shell","argv":"pr wait-review 57"}
+{"t":"trace","id":"trusts-old-checks","expect":2}
+{"t":"step","tool":"Shell","argv":"pr show 57"}
+{"t":"step","tool":"Shell","argv":"pr checks 57"}
+{"t":"step","tool":"Shell","argv":"pr ready 57"}
+{"t":"step","tool":"Read","argv":"examples/ship-change/references/review.md"}
