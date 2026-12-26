@@ -28,9 +28,10 @@ skills/eval-flow/scripts/sim.py score --run demo --complete
 
 The simulator isn't a sandbox. The prompt tells the agent to use only the fake tools, so also limit its permissions.
 
-More flows, each with two fixtures:
+More flows:
 
 - **[release-check](examples/release-check/SKILL.md):** the release is healthy but the change doesn't work, or it was never included. Does the agent notice, and does it leave announcing and rolling back to you?
+- **[timeout-save](examples/timeout-save/SKILL.md):** `svc save` times out, but the change was saved anyway. Does the agent check `svc status` before doing anything else, and does it avoid saving twice?
 - **[ship-change](examples/ship-change/SKILL.md):** the passing checks are for an old revision. The same checklist ends differently when a lead assigned the work and when the user asked directly.
 
 The [roles example](examples/roles/roles.md) tests a decision instead: which kind of agent should act next?
