@@ -1,5 +1,7 @@
 # agent-evals
 
+**Curated agent setup:** [ai-skills](https://github.com/flesler/ai-skills) is where public `commands/`, extra `skills/`, and role evals will ship as posts go out. This repo stays the eval + benchmark entry point linked from earlier X threads; content overlaps until those exports move.
+
 Don't ask an agent what it would do. Give it fake tools and watch.
 
 Two [agent skills](https://agentskills.io) and a small benchmark for testing agents before you trust them:
